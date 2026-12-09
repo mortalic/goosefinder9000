@@ -64,12 +64,6 @@ public class CameraActivity extends AppCompatActivity {
         
         imageCapture = builder.build();
         
-        PreviewView previewView = findViewById(R.id.previewView);
-        PreviewView preview = findViewById(R.id.previewView);
-        
-        CameraProvider cameraProvider = cameraProvider;
-        CameraProvider cameraProvider1 = cameraProvider;
-        
         // Create a new preview use case
         androidx.camera.core.Preview previewUseCase = new androidx.camera.core.Preview.Builder().build();
         previewUseCase.setSurfaceProvider(previewView.getSurfaceProvider());
@@ -93,7 +87,7 @@ public class CameraActivity extends AppCompatActivity {
             ContextCompat.getMainExecutor(this),
             new ImageCapture.OnImageSavedCallback() {
                 @Override
-                public void onImageSaved(@NonNull ImageCapture.OutputFileResults output) {
+                public void onImageSaved(@androidx.annotation.NonNull ImageCapture.OutputFileResults output) {
                     runOnUiThread(() -> {
                         Toast.makeText(CameraActivity.this, "Photo saved", Toast.LENGTH_SHORT).show();
                         // Navigate to result screen with the photo path
@@ -103,7 +97,7 @@ public class CameraActivity extends AppCompatActivity {
                 }
                 
                 @Override
-                public void onError(@NonNull ImageCaptureException exception) {
+                public void onError(@androidx.annotation.NonNull ImageCaptureException exception) {
                     Log.e(TAG, "Photo capture failed", exception);
                 }
             }
