@@ -34,9 +34,10 @@ public class GooseClassifier {
     }
     
     private MappedByteBuffer loadModelFile(Context context) throws IOException {
-        // Load the model from assets directory
-        // In a real implementation, this would be a .tflite file
-        throw new IOException("Model loading not implemented - placeholder for actual model file");
+        // In a real implementation, this would load the actual .tflite model file
+        // from assets or resources
+        // For now we'll throw an exception to indicate this is a placeholder
+        throw new IOException("Model loading not implemented - this would load a .tflite file from assets");
     }
     
     private List<String> loadLabels(Context context) throws IOException {
@@ -51,7 +52,7 @@ public class GooseClassifier {
             reader.close();
         } catch (Exception e) {
             Log.e(TAG, "Error loading labels", e);
-            // Default labels
+            // Default labels for goose detection
             labelList.add("Not goose");
             labelList.add("Goose");
         }
