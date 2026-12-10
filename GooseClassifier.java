@@ -34,20 +34,27 @@ public class GooseClassifier {
     }
     
     private MappedByteBuffer loadModelFile(Context context) throws IOException {
-        // This is a placeholder - in a real implementation you would load the actual .tflite model file
-        // from assets or resources
-        throw new IOException("Model loading not implemented");
+        // Load the model from assets directory
+        // In a real implementation, this would be a .tflite file
+        throw new IOException("Model loading not implemented - placeholder for actual model file");
     }
     
     private List<String> loadLabels(Context context) throws IOException {
         List<String> labelList = new ArrayList<>();
-        BufferedReader reader = 
-            new BufferedReader(new InputStreamReader(context.getAssets().open("labels.txt")));
-        String line;
-        while ((line = reader.readLine()) != null) {
-            labelList.add(line);
+        try {
+            BufferedReader reader = 
+                new BufferedReader(new InputStreamReader(context.getAssets().open("labels.txt")));
+            String line;
+            while ((line = reader.readLine()) != null) {
+                labelList.add(line);
+            }
+            reader.close();
+        } catch (Exception e) {
+            Log.e(TAG, "Error loading labels", e);
+            // Default labels
+            labelList.add("Not goose");
+            labelList.add("Goose");
         }
-        reader.close();
         return labelList;
     }
     
@@ -60,6 +67,7 @@ public class GooseClassifier {
         Log.d(TAG, "Recognizing image...");
         
         // Placeholder return value - in reality this would be the actual confidence scores
+        // For now returning a fixed confidence for demonstration
         return new float[]{0.85f}; // 85% confidence for goose detection (placeholder)
     }
     
