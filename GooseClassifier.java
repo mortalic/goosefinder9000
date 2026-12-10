@@ -34,9 +34,8 @@ public class GooseClassifier {
     }
     
     private MappedByteBuffer loadModelFile(Context context) throws IOException {
-        // In a real implementation, this would load the actual .tflite model file
-        // from assets or resources
-        // For now we'll throw an exception to indicate this is a placeholder
+        // Load the model from assets directory - this is where you'd put your .tflite file
+        // In a real implementation, you would load the actual model file
         throw new IOException("Model loading not implemented - this would load a .tflite file from assets");
     }
     
