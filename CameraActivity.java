@@ -8,6 +8,7 @@ import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
 import android.Manifest;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Environment;
@@ -90,23 +91,21 @@ public class CameraActivity extends AppCompatActivity {
                 public void onImageSaved(@androidx.annotation.NonNull ImageCapture.OutputFileResults output) {
                     runOnUiThread(() -> {
                         Toast.makeText(CameraActivity.this, "Photo saved", Toast.LENGTH_SHORT).show();
+                        
                         // Navigate to result screen with the photo path
-                        // For now, we'll just show a placeholder result
-                        showResultScreen(photoFile.getAbsolutePath());
+                        Intent intent = new Intent(CameraActivity.this, ResultActivity.class);
+                        intent.putExtra("image_path", photoFile.getAbsolutePath());
+                        startActivity(intent);
                     });
                 }
                 
                 @Override
                 public void onError(@androidx.annotation.NonNull ImageCaptureException exception) {
                     Log.e(TAG, "Photo capture failed", exception);
+                    Toast.makeText(CameraActivity.this, "Failed to capture photo", Toast.LENGTH_SHORT).show();
                 }
             }
         );
-    }
-    
-    private void showResultScreen(String imagePath) {
-        // This would navigate to the result screen in a real implementation
-        Toast.makeText(this, "Would show results for: " + imagePath, Toast.LENGTH_LONG).show();
     }
     
     @Override
