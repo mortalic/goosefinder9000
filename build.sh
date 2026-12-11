@@ -1,41 +1,34 @@
+#!/bin/bash
 
-This script will:
-1. Clean previous builds
-2. Build the debug version
-3. Run all tests
-4. Run instrumentation tests
+# Goose Finder 9000 Build Script
+# This script builds the Android application and runs tests
 
-## Project Structure
+echo "Building Goose Finder 9000 Android application..."
 
-- `app/src/main/java/com/example/emptyapp/` - Main source code
-- `app/src/main/res/` - Resources (layouts, drawables, etc.)
-- `app/build.gradle` - Build configuration
-- `.github/workflows/android-tests.yml` - GitHub Actions workflow for CI/CD
-- `build.sh` - Build automation script
+# Check if gradlew exists
+if [ ! -f "./gradlew" ]; then
+    echo "Error: gradlew not found in current directory"
+    exit 1
+fi
 
-## Dependencies
+# Make gradlew executable
+chmod +x ./gradlew
 
-The app uses:
-- CameraX for camera functionality
-- TensorFlow Lite for machine learning model integration
-- AndroidX libraries for compatibility
-- Espresso for UI testing
-- JUnit for unit testing
+# Clean previous builds
+echo "Cleaning previous builds..."
+./gradlew clean
 
-## Running on Device
+# Build debug version
+echo "Building debug version..."
+./gradlew assembleDebug
 
-1. Connect an Android device via USB
-2. Enable Developer Options and USB Debugging
-3. Run the app using Android Studio or command line:
-   ```bash
-   ./gradlew installDebug
-   ```
+# Run tests
+echo "Running tests..."
+./gradlew test
 
-## Testing
+# Run instrumentation tests
+echo "Running instrumentation tests..."
+./gradlew connectedAndroidTest
 
-The project includes both unit tests and instrumentation tests:
-
-- Unit tests: `app/src/test/`
-- Instrumentation tests: `app/src/androidTest/`
-
-Tests can be run with:
+echo "Build completed successfully!"
+echo "Debug APK available at: app/build/outputs/apk/debug/app-debug.apk"
