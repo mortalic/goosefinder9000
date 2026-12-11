@@ -1,23 +1,5 @@
 
-### Running on Device
+### Using the Build Script
 
-1. Connect an Android device via USB
-2. Enable Developer Options and USB Debugging
-3. Run the app using Android Studio or command line:
-   ```bash
-   ./gradlew installDebug
-   ```
+A convenience script `build.sh` is provided to automate the build process:
 
-## Project Structure
-
-- `app/src/main/java/com/example/emptyapp/` - Main source code
-- `app/src/main/res/` - Resources (layouts, drawables, etc.)
-- `app/build.gradle` - Build configuration
-- `.github/workflows/android-tests.yml` - GitHub Actions workflow for CI/CD
-
-## Dependencies
-
-The app uses:
-- CameraX for camera functionality
-- TensorFlow Lite for machine learning model integration
-- AndroidX libraries for compatibility
